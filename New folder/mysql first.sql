@@ -97,3 +97,6 @@ TRUNCATE TABLE comments; -- deletes the row much faster
 DROP TABLE comments; -- DELETES THE WHOLE TABLE
 DESC comments;
 
+--joining two tables 
+SELECT * FROM comments JOIN  users ON comments.`USER_ID` = USERS.ID
+JOIN posts ON POSTS.`ID` = USERS.ID;
