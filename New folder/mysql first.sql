@@ -38,3 +38,8 @@ SELECT * FROM posts WHERE ITEM LIKE '%YOYO%'; -- show the coloum where there is 
 SELECT * FROM posts WHERE ITEM LIKE '%raftaar'; -- same as above bs end me raftaar 
 SELECT * FROM posts WHERE ITEM LIKE 'badshah%'; --starting me badshah
 SELECT * FROM posts WHERE ITEM LIKE '%yoyo%';
+
+--pagination
+ --agar hum sirf x number of rows fetch krna chate h table se toh..
+SELECT * FROM users LIMIT 2; --irf do hi rows ko fetch krega 
+SELECT * FROM users LIMIT 2 OFFSET 2; --offset lagane se id 2 se fetch krega or limit ki wajah se upto 2 only
