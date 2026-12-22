@@ -43,3 +43,21 @@ SELECT * FROM posts WHERE ITEM LIKE '%yoyo%';
  --agar hum sirf x number of rows fetch krna chate h table se toh..
 SELECT * FROM users LIMIT 2; --irf do hi rows ko fetch krega 
 SELECT * FROM users LIMIT 2 OFFSET 2; --offset lagane se id 2 se fetch krega or limit ki wajah se upto 2 only
+
+CREATE TABLE COMMENTS(
+    ID INT PRIMARY KEY AUTO_INCREMENT,
+    COMMENT VARCHAR(255),
+    USER_ID INT,
+    POST_ID INT ,
+    CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO comments(`COMMENT`, `USER_ID`, `POST_ID`) VALUES
+('GREAT WORK', 1, 2),
+('NICE LOOK MA BRO',2, 3),
+('OH MA GOD , WHAT THE HELLY', 3, 4);
+
+SELECT * FROM comments;
+DELETE FROM comments WHERE `USER_ID` =1 AND ID IN (2);
+DELETE FROM comments; -- not a good way to delete the rows from the table 
+TRUNCATE TABLE comments; -- deletes the row much faster
