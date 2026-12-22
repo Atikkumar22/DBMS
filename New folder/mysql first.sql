@@ -1,7 +1,22 @@
 -- CREATE DATABASE CLASSDB; -- created my database 
 
 SHOW databases; -- shows the list of dbs
+ use fbdb;
 
-create database if not exists classdb; -- create a new db if doesnt exist 
+SELECT * FROM USERS;
+SELECT * FROM USERS WHERE ID >= 3;
 
--- drop database classdb; -- deletes the db
+CREATE TABLE POSTS(
+    ID INT PRIMARY KEY AUTO_INCREMENT,
+    ITEM VARCHAR(200),
+    CREATEDBY INT,
+    CREATEDON TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO posts(ITEM, `CREATEDBY`)
+VALUES
+('YOYO',1);
+ 
+SELECT * FROM posts;
+
+DELETE FROM posts WHERE ITEM ='YOYO' AND ID IN (2,3,4);
