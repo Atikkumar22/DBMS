@@ -24,8 +24,17 @@ VALUES
 INSERT INTO posts(ITEM, `CREATEDBY`)
 VALUES
 ('raftaar',3);
+
+INSERT INTO posts(ITEM, `CREATEDBY`)
+VALUES
+('krishna ka dost raftaar but yoyo h uska dushman',4);
  
 SELECT * FROM posts;
 
 DELETE FROM posts WHERE ITEM ='YOYO' AND ID IN (2,3,4);
-DELETE FROM posts WHERE ITEM ='raftaar' AND ID IN (6);
+DELETE FROM posts WHERE ITEM ='krishna ka dost raftaar but yoyo h uska dushman' AND `CREATEDBY` IN (3);
+
+SELECT * FROM posts WHERE ITEM LIKE '%YOYO%'; -- show the coloum where there is yoyo in content , yoyo ke agey piche kuch bhi ho 
+SELECT * FROM posts WHERE ITEM LIKE '%raftaar'; -- same as above bs end me raftaar 
+SELECT * FROM posts WHERE ITEM LIKE 'badshah%'; --starting me badshah
+SELECT * FROM posts WHERE ITEM LIKE '%yoyo%';
