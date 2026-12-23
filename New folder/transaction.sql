@@ -52,3 +52,53 @@ CALL TRANSFER()
  -- https://en.wikipedia.org/wiki/Isolation_(database_systems)#Serializable
 
  -- DURABILITY - is a guarantee provided be db, such that if a txn is commited all the changes done by it will persist even if there is a db crash.
+
+
+-- ============================================================
+-- ISOLATION DEEP DIVE | CONCURRENCY ISSUES
+-- Diagram file (same folder): isolation-panels.excalidraw
+-- Panels PDF: isolation-panels.pdf
+-- ============================================================
+
+-- SETUP
+-- accounts: id | name | balance
+-- 1 | Sanket | 1000
+-- 2 | Sarthak | 1000
+-- Examples run on two timelines: Txn1 and Txn2
+
+-- 1) DIRTY READ
+-- Txn1: UPDATE accounts SET balance = balance - 500 WHERE id = 1;  -- 1000 -> 500, NOT committed
+-- Txn2: SELECT balance FROM accounts WHERE id = 1;                 -- reads 500 (uncommitted!)
+-- Problem: reading data that may never become permanent.
+
+-- 2) NON-REPEATABLE READ
+-- Txn1: SELECT balance FROM accounts WHERE id = 1;                 -- 1000
+-- Txn2: UPDATE accounts SET balance = balance - 100 WHERE id = 1; COMMIT;
+-- Txn1: SELECT balance FROM accounts WHERE id = 1;                 -- 900 (different!)
+-- Problem: same query in one transaction, different result.
+
+-- 3) PHANTOM READ
+-- Txn1: SELECT ... FROM accounts;                                  -- 2 rows
+-- Txn2: INSERT INTO accounts (name, balance) VALUES ('Tanmay', 2000); COMMIT;
+-- Txn1: SELECT ... FROM accounts;                                  -- 3 rows (new row appeared!)
+-- Problem: new rows between two identical reads.
+
+-- ISOLATION LEVELS (dirty / non-repeatable / phantom)
+-- READ UNCOMMITTED : can happen / can happen / can happen
+-- READ COMMITTED   : prevented  / can happen / can happen
+-- REPEATABLE READ  : prevented  / prevented  / can happen
+-- SERIALIZABLE     : prevented  / prevented  / prevented
+
+-- PESSIMISTIC LOCKING (lock first)
+-- SELECT .... FOR UPDATE;   -- LOCK on the row, other txn waits
+
+-- OPTIMISTIC LOCKING (version check, no lock up front)
+-- UPDATE accounts
+-- SET balance = ..., version = version + 1
+-- WHERE id = 1 AND version = <version read earlier>;
+-- Version changed -> 0 rows matched -> retry.
+
+-- DISTRIBUTED LOCK (hotel booking example)
+-- Acquire lock in Redis (with expiry) -> do booking -> release lock.
+-- Only one user/instance proceeds for that room at a time.
+-- Diagram file (same folder): isolation-panels.excalidraw
