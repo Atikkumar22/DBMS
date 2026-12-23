@@ -36,13 +36,13 @@ DELETE FROM posts WHERE ITEM ='krishna ka dost raftaar but yoyo h uska dushman' 
 
 SELECT * FROM posts WHERE ITEM LIKE '%YOYO%'; -- show the coloum where there is yoyo in content , yoyo ke agey piche kuch bhi ho 
 SELECT * FROM posts WHERE ITEM LIKE '%raftaar'; -- same as above bs end me raftaar 
-SELECT * FROM posts WHERE ITEM LIKE 'badshah%'; --starting me badshah
+SELECT * FROM posts WHERE ITEM LIKE 'badshah%'; --  starting me badshah
 SELECT * FROM posts WHERE ITEM LIKE '%yoyo%';
 
---pagination
- --agar hum sirf x number of rows fetch krna chate h table se toh..
-SELECT * FROM users LIMIT 2; --irf do hi rows ko fetch krega 
-SELECT * FROM users LIMIT 2 OFFSET 2; --offset lagane se id 2 se fetch krega or limit ki wajah se upto 2 only
+-- pagination
+ -- agar hum sirf x number of rows fetch krna chate h table se toh..
+SELECT * FROM users LIMIT 2; -- irf do hi rows ko fetch krega 
+SELECT * FROM users LIMIT 2 OFFSET 2; -- offset lagane se id 2 se fetch krega or limit ki wajah se upto 2 only
 
 
 -- CREATE A TABLE FOR MANAGING LIKES
@@ -52,7 +52,7 @@ SELECT * FROM users LIMIT 2 OFFSET 2; --offset lagane se id 2 se fetch krega or 
 
 CREATE TABLE LIKES(
     ID INT PRIMARY KEY AUTO_INCREMENT,
-    USER_ID INT NOT NULL, --added constraint
+    USER_ID INT NOT NULL, -- added constraint
     LIKEABLE_ID INT NOT NULL,
     LIKEABLE_TYPE ENUM('POST', 'COMMENT'),
     CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -69,7 +69,7 @@ INSERT INTO likes(USER_ID, LIKEABLE_ID, LIKEABLE_TYPE) VALUES
 
 SELECT * FROM LIKES;
 
---altering table by add reels in the enum , but always properly thought throw what to add the in the table brfore making one to lessen the alteration
+-- altering table by add reels in the enum , but always properly thought throw what to add the in the table brfore making one to lessen the alteration
 ALTER TABLE likes MODIFY LIKEABLE_TYPE ENUM('POST', 'COMMENT', 'REEL');
 
 
@@ -97,6 +97,6 @@ TRUNCATE TABLE comments; -- deletes the row much faster
 DROP TABLE comments; -- DELETES THE WHOLE TABLE
 DESC comments;
 
---joining two tables 
+-- joining two tables 
 SELECT * FROM comments JOIN  users ON comments.`USER_ID` = USERS.ID
 JOIN posts ON POSTS.`ID` = USERS.ID;
