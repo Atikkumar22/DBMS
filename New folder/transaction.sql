@@ -39,3 +39,16 @@ BEGIN
 END$$
 
 CALL TRANSFER()
+
+
+-- ACID - ATOMICITY, CONSISTENCY, ISOLATION, DURABILITY
+-- these are the properties of DB compliance if a DB follows acid then it is very good for transation operation
+ 
+ -- ATOMICITY - it guarantee the db executes a transactioin completely or rollback any partial completions.Atomicity ensures no partial update. a good way to implement this is log based recovey.
+
+ -- CONSISTENCY - is a property with which your data moves from a valid state to another valid state, DBs having high consistency will never leave your data in an inconsistent state.
+
+ -- ISOLATION - is a transaction property that defines how concumrent transactions should be handled.
+ -- https://en.wikipedia.org/wiki/Isolation_(database_systems)#Serializable
+
+ -- DURABILITY - is a guarantee provided be db, such that if a txn is commited all the changes done by it will persist even if there is a db crash.
